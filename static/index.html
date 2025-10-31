@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>VSIX Downloader</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div>
+          <h1>VSIX Downloader</h1>
+          <p>Quickly fetch direct .vsix download links from the VS Code Marketplace.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container centered" id="main">
+    <section class="card" id="search-card">
+      <h2>Search</h2>
+      <form id="search-form">
+        <div class="field">
+          <label for="extensionId">Extension ID (publisher.extension)</label>
+          <input id="extensionId" name="extensionId" type="text" placeholder="e.g. ms-python.python" required autocomplete="off" spellcheck="false" autocapitalize="none">
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="platform">Target platform</label>
+            <select id="platform" name="platform">
+              <!-- Populated by script.js -->
+            </select>
+            <small id="platform-detected"></small>
+          </div>
+          <div class="field">
+            <label for="universalOnly">
+              <input id="universalOnly" type="checkbox"> Show universal packages only
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Fetch versions</button>
+          <button type="button" id="build-url" class="secondary">Build URL (manual)</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="results-card" hidden>
+      <h2>Results</h2>
+      <div id="extension-meta" class="meta" aria-live="polite"></div>
+      <div class="toolbar">
+        <input id="version-filter" type="text" placeholder="Filter versions (e.g. 2024)">
+        <button id="copy-all" type="button" class="secondary">Copy visible URLs</button>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Uses the public Marketplace API. URL format per community guidance:
+      <a href="https://stackoverflow.com/questions/79359919/how-can-i-download-vsix-files-now-that-the-visual-studio-code-marketplace-no-lo" target="_blank" rel="noreferrer noopener">Stack Overflow thread</a>.
+    </p>
+  </footer>
+
+  <template id="version-row-template">
+    <details class="version-item">
+      <summary>
+        <span class="version-tag"></span>
+        <span class="version-date"></span>
+        <span class="badges"></span>
+      </summary>
+      <div class="assets"></div>
+    </details>
+  </template>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('extensionId').focus();
+  </script>
+  </body>
+  </html>
+
+
